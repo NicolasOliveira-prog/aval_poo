@@ -1,6 +1,11 @@
+//fazer o vetor com 5 notas
 import java.util.ArrayList;
+//deixar mais facil a manipulacao das notas
 import java.util.List;
+//escrever de forma mais otimizada
 import java.util.Scanner;
+//botar virgula nas notas
+import java.util.Locale;
 
 public class Estudante{
     private String nome;
@@ -11,7 +16,8 @@ public class Estudante{
     }
     public void insereNotas(){
         Scanner scanner = new Scanner(System.in);
-        for (int i = 0; i < 5; i++) {
+        scanner.useLocale(Locale.of("pt","BR"));
+        for (int i = 0; i < 5; i++){
             System.out.print("Digite a nota " + (i + 1) + ": ");
             double nota = scanner.nextDouble();
             notas.add(nota);
@@ -27,7 +33,7 @@ public class Estudante{
         if (notas.isEmpty()) return 0;
         double soma = 0;
         for (double nota : notas){
-            soma += nota;
+            soma = soma + nota;
         }
         return soma / notas.size();
     }
